@@ -1,333 +1,95 @@
-# ChitChat (DOOT) - Secure P2P Encrypted Chat System
+# Doot
 
-https://chitchat-production-a7b2.up.railway.app/
+Doot is a React and TypeScript app for private two-person chats, file transfers, audio, video and small group calls. Node handles accounts and connection setup. Once connected, browsers exchange content directly using WebRTC.
 
-A secure, end-to-end encrypted peer-to-peer messaging application built with Node.js, Socket.IO, React, and Tailwind CSS.
+- [Start reading the code](code-navigation.md)
+- [Understand the design and tradeoffs](HOW_IT_WORKS.md)
+- [Read the original requirements](fixtures.md)
 
-## 🚀 Version 2.0 Updates
+## Before upgrading
 
-- **React Frontend**: Migrated from vanilla HTML/JS to React with Tailwind CSS
-- **Mobile-First Design**: Fully responsive UI optimized for mobile devices
-- **Improved Security**: Proper cryptographic key generation using Node.js crypto
-- **Railway Optimized**: Ready for deployment to Railway with proper build configs
-- **Faster Build**: Vite for lightning-fast development and production builds
-- **Audio/Video Calls**: WebRTC-based audio and video calling with TURN server support
-- **React Native App**: Full mobile app with the same features
+Use the repository root for all commands. The client and server share one package manifest and lockfile. Node 24.12+ and npm are required. Use the Node 24 LTS line for parity with CI. The server uses [Node's asynchronous Argon2 API](https://nodejs.org/api/crypto.html#cryptoargon2algorithm-parameters-callback).
 
-## Features
+**This is a new account system.** Doot uses new collections. It never imports or deletes legacy accounts. Old email verification and generated credentials cannot issue Doot sessions. Existing users need to sign up again. Old names are not reserved. If those identities matter, plan an ownership check before opening registration. Keep the old deployment and its database backup available for rollback.
 
-- 🔒 **End-to-End Encryption**: Messages are encrypted before transmission
-- 👤 **Anonymous Identity**: Users communicate via generated avatars
-- 📧 **OTP Authentication**: Secure email-based authentication
-- 🔐 **P2P Messaging**: Direct peer-to-peer communication
-- 📁 **Secure File Storage**: Encrypted file sharing capabilities
-- 🌐 **Real-time Communication**: Instant messaging with Socket.IO
-- 📱 **Mobile Responsive**: Optimized for all screen sizes
-- 📞 **Audio Calls**: WebRTC-based peer-to-peer audio calls
-- 📹 **Video Calls**: High-quality video calls with camera switching
+## Run locally
 
-## ⚖️ Usage Guidelines & Legal Compliance
+1. Run `npm ci` at the root.
+2. Create a root `.env` using [.env.example](.env.example) as a reference. Keep an existing file and update only the settings you need. Set `JWT_SECRET` to a fresh value from `openssl rand -hex 32`. Keep it stable across restarts. Never put server secrets in a `VITE_` variable.
+3. For development on this computer, leave `MONGODB_URI` empty or supply your own MongoDB replica set URI. Run `npm run dev` and visit [the local app](http://127.0.0.1:3000). Refresh after client changes.
 
-### ✅ Acceptable Use
+On loopback only, `npm run dev` starts a local MongoDB replica if the URI is unset or still contains the literal Atlas placeholder `<db_password>`. The first run may download MongoDB. The database listens on 127.0.0.1 port 27028 and saves development accounts in `.doot-data/` across restarts. Use test credentials on a trusted computer. Other local processes can access this development database. Changing the URI switches databases without copying accounts.
 
-DOOT is designed for **legitimate personal and professional communication**. Permitted activities include:
+For the built app, LAN or Vercel, set `MONGODB_URI` to a working replica set URI including the database name. For Atlas, replace the placeholder with the URL-encoded database user's password. A standalone MongoDB process lacks change streams. Run `npm run build` followed by `npm start` to serve the built app locally. Restart the command after editing `.env`.
 
-- Personal messaging and communication
-- Professional collaboration and document sharing
-- Educational discussions and knowledge sharing
-- Legal and compliant business activities
-- Privacy-conscious communication needs
+For a new isolated local database with MongoDB Community and mongosh installed, run the first two commands in one terminal. Run the third in another terminal once the server is listening. Initialize only once for this new data directory.
 
-### 🚫 Prohibited Activities
-
-The following activities are strictly prohibited and will result in immediate account termination:
-
-- **Illegal Content**: Distribution of child exploitation material, illegal drugs, stolen intellectual property, malware, or other prohibited content
-- **Illegal Activities**: Planning, coordinating, or facilitating criminal activities
-- **Harassment**: Threats, abusive behavior, or harassment of any kind
-- **Copyright Violations**: Sharing copyrighted material without explicit permission
-- **Impersonation**: Misrepresenting identity or affiliation
-- **Spam**: Unsolicited commercial messaging or spam
-- **System Abuse**: Attempting to breach security or disrupt service
-- **Fraud**: Using the platform for fraudulent purposes
-
-### 📋 Content Guidelines
-
-- **File Sharing**: Maximum 10MB per file. Only permitted formats for personal/professional use
-- **Messages**: Must comply with applicable laws and regulations
-- **Copyright**: Only share content you own or have permission to distribute
-- **Privacy**: Respect others' privacy and data protection rights
-
-### 🛡️ Legal Compliance
-
-This service operates in compliance with applicable laws and regulations. Users are responsible for ensuring their use complies with local laws in their jurisdiction. Any illegal use may result in account termination and potential legal action.
-
-**By using DOOT, you agree to use it only for legitimate purposes and comply with our Terms of Service.**
-
-## Tech Stack
-
-- **Backend**: Node.js, Express.js, Socket.IO
-- **Database**: In-memory (demo) / MongoDB ready
-- **Frontend**: React 18, Tailwind CSS, Vite
-- **Mobile**: React Native with Expo
-- **State Management**: Zustand
-- **Encryption**: CryptoJS (frontend), Node.js crypto (backend)
-- **Email Service**: Nodemailer with Ethereal
-- **Audio/Video**: WebRTC with STUN/TURN servers
-- **Security**: Helmet, Rate Limiting, CORS
-
-## 📞 Audio/Video Calling
-
-### How It Works
-
-1. **WebRTC Signaling**: Socket.IO is used for WebRTC signaling between peers
-2. **ICE Servers**: Uses Google STUN servers + Metered.ca TURN servers for NAT traversal
-3. **Connection Quality**: Real-time monitoring of call quality with automatic reconnection
-4. **Peer-to-Peer**: Audio/video streams are sent directly between peers (encrypted by WebRTC)
-
-### Features
-
-- **Audio Calls**: Click the phone icon during a chat session
-- **Video Calls**: Click the video icon during a chat session
-- **Mute/Unmute**: Toggle microphone during calls
-- **Camera On/Off**: Toggle camera during video calls
-- **Switch Camera**: Switch between front/back cameras on mobile
-- **Connection Quality**: See real-time connection quality indicator
-- **Fullscreen**: Expand video calls to fullscreen
-
-### Production TURN Servers
-
-For production deployments, TURN servers are critical (~15% of WebRTC connections require them for NAT traversal). The app includes free Metered.ca TURN servers by default. For high-volume production:
-
-1. **Metered.ca**: Free tier available, paid plans for higher usage
-2. **Self-hosted coturn**: Deploy your own TURN server
-3. **Twilio/Xirsys**: Paid cloud TURN services
-
-Configure custom TURN servers in `.env`:
-
-```env
-VITE_TURN_URL=turn:your-turn-server.com:3478
-VITE_TURN_USERNAME=your-username
-VITE_TURN_CREDENTIAL=your-credential
+```sh
+mkdir -p "$HOME/.doot/mongo"
+mongod --dbpath "$HOME/.doot/mongo" --replSet rs0 --bind_ip 127.0.0.1 --port 27017
+mongosh 'mongodb://127.0.0.1:27017' --eval 'rs.initiate({_id:"rs0",members:[{_id:0,host:"localhost:27017"}]})'
 ```
 
-## Quick Start
+Use `mongodb://localhost:27017/doot?replicaSet=rs0` for this setup. Keep the database on loopback. Only the Doot server needs database access.
 
-### Prerequisites
+## Run on a trusted LAN
 
-- Node.js (v18 or higher)
-- npm or yarn
-- (Optional) MongoDB database for persistent storage
+The browser requires a [secure context for camera and microphone access](https://developer.mozilla.org/en-US/docs/Web/API/MediaDevices/getUserMedia). The chat key also uses Web Crypto. Doot requires TLS when listening beyond loopback. Serve the built app to other devices.
 
-### Local Development
+1. Get a certificate trusted by the other devices that covers your machine's LAN address. For example, with mkcert installed and its local CA trusted, replace the sample IP below with your actual IP.
 
-1. Clone the repository:
+   ```sh
+   mkdir -p .certs
+   mkcert -cert-file .certs/lan.pem -key-file .certs/lan-key.pem 192.168.1.23 localhost 127.0.0.1
+   ```
 
-```bash
-git clone <repository-url>
-cd ChitChat-VERSION-101-WEB
-```
+2. Set these values in the root `.env`.
 
-2. Install dependencies:
+   ```dotenv
+   HOST=0.0.0.0
+   PORT=3000
+   TLS_CERT=.certs/lan.pem
+   TLS_KEY=.certs/lan-key.pem
+   ```
 
-```bash
-cd backend
-npm install
-```
+3. Run `npm run build` and `npm start`. Allow the app port on your private network. Visit `https://192.168.1.23:3000` on each device using the actual IP. Resolve any certificate warning before signing in. Share only the public CA certificate with trusted devices if needed. Keep all private keys on the host.
 
-3. Set up environment variables:
-   Create a `.env` file in the backend directory (copy from `.env.example`):
+## Try a conversation
 
-```env
-NODE_ENV=development
-PORT=3000
-JWT_SECRET=your-super-secret-jwt-key-here
-```
+- Sign up in two different browser profiles. Use different usernames. Each person saves their own Whisp Recovery Key (WRK) before logging in. A WRK is sufficient to take control of the account.
+- Wait for **Connected**. Choose **Chat**, enter the other username and a long, random shared code agreed outside Doot. The other person enters that same code when accepting. Use a different code for each new session. Keep account passwords and recovery keys out of chat setup.
+- Send text or a nonempty file up to 10 MiB. A double check means the peer's browser acknowledged receipt. Chat history is temporary. End a session from the chat menu.
+- Choose **Call** or **Conference** to start with a username. Uncheck video for audio only. Once connected, the host can add participants by username, up to six people total. Each participant needs microphone access and video calls require camera access.
+- From **Login**, choose **Forgot password?** and enter just the WRK. Choose and confirm a new password within five minutes. Save the replacement WRK. If you lose both the password and key, there is no email fallback.
 
-4. Start the development server:
+## Vercel and the zero-cost target
 
-```bash
-npm run dev
-```
+Use one personal Vercel Hobby project for the SPA and both Node functions, plus a MongoDB Atlas Free cluster for persistence. No paid relay is configured. Check [Hobby eligibility and quotas](https://vercel.com/docs/plans/hobby) and [Atlas Free limits](https://www.mongodb.com/docs/atlas/reference/free-shared-limitations/) before launch. Staying on the free tiers can mean throttling or downtime when usage exceeds a quota. Sustained 100-user service has no free-tier guarantee.
 
-5. Open your browser to `http://localhost:3000`
+1. Set the Vercel project root to this directory. Use Node 24 and Fluid compute. The [deployment config](vercel.json) supplies the install, build, output directory and SPA rewrites. Leave the two function paths under `/api` intact.
+2. Create a database user scoped to the Doot database with read/write, index creation and collection change stream access. Configure Atlas network access for your deployment's egress. Vercel egress can vary. Review access rules before exposing the database. For a private-only setup, use the LAN option.
+3. Set only `JWT_SECRET` and `MONGODB_URI` as server environment variables. Use separate secrets and databases for previews. Do not configure LAN certificates or hosts on Vercel. The platform terminates TLS. Choose a function region near the database.
+4. After a deployment, confirm that refreshing `/chat` loads the app and `GET /api/auth` with no cookies returns `{"username":null}`. Test two logins, a chat and a call. Leave a chat open across a function reconnect and verify that invitations work again. [Vercel WebSocket connections](https://vercel.com/docs/functions/websockets) have a finite lifetime.
 
-## 🚀 Deployment to Railway
+## Checks and delivery
 
-### Option 1: One-Click Deploy (Recommended)
+| Command | What it exercises |
+| --- | --- |
+| `npm run typecheck` | Strict TypeScript for server, client, tests and tooling |
+| `npm run build` | Type checks and optimized React output in `client/dist` |
+| `npm test` | Vitest integration tests and chat key tests |
+| `npm run test:coverage` | V8 coverage gate on core backend and shared protocol |
+| `npm run test:load` | 100 clients, two Node servers and 500 routed signals |
+| `npm run check` | Build, coverage and load test |
+| `npm run test:browser` | Built app in Playwright with HTTPS, fake media and isolated profiles |
 
-[![Deploy on Railway](https://railway.app/button.svg)](https://railway.app/new)
+Tests create a disposable MongoDB replica set and never use your app's database. The first run downloads a MongoDB binary. Local browser tests use installed Chrome and OpenSSL. CI installs Chromium. Run browser checks after building. Use `DOOT_DEV_TEST=1 npm run test:browser` to exercise Vite development middleware instead.
 
-1. Click the button above or go to [railway.app](https://railway.app)
-2. Click "New Project" → "Deploy from GitHub repo"
-3. Select your ChitChat repository
-4. Railway will auto-detect the configuration and deploy
+[CI](.github/workflows/checks.yml) runs on pushes, pull requests and manual dispatch. It includes a production dependency audit. Configure the verify job as a required check before merging if desired. Vercel's project integration handles deployment after you connect the project. Its build fails on type errors. The optional [deployment smoke test](.github/workflows/deployment.yml) runs after successful Production deployment status events when the repository variable `DOOT_PRODUCTION_URL` contains the public HTTPS origin without a trailing slash. It checks public routes without credentials. It reports failures and does not roll back releases.
 
-### Option 2: Railway CLI
+## Troubleshooting
 
-1. **Install Railway CLI**:
-
-```bash
-npm install -g @railway/cli
-```
-
-2. **Login to Railway**:
-
-```bash
-railway login
-```
-
-3. **Initialize project** (from project root):
-
-```bash
-railway init
-```
-
-4. **Deploy**:
-
-```bash
-railway up
-```
-
-### Option 3: Manual Configuration
-
-1. Go to [railway.app](https://railway.app) and create a new project
-2. Connect your GitHub repository
-3. Railway will automatically detect the `railway.json` configuration
-4. Set the required environment variables in the Railway dashboard
-
-### Environment Variables for Railway
-
-Set these in your Railway project settings:
-
-| Variable     | Description                  | Required |
-| ------------ | ---------------------------- | -------- |
-| `NODE_ENV`   | Set to `production`          | Yes      |
-| `JWT_SECRET` | Secure random string for JWT | Yes      |
-| `EMAIL_USER` | Email service username       | Optional |
-| `EMAIL_PASS` | Email service password       | Optional |
-
-> **Note**: The app uses Ethereal Email by default for testing, so email credentials are optional for demo purposes.
-
-### Post-Deployment
-
-After deployment, Railway will provide you with a public URL like:
-
-- `https://your-app-name.up.railway.app`
-
-The app automatically:
-
-- Detects the production environment
-- Configures WebSocket connections correctly
-- Serves both API and frontend from the same domain
-
-## Deployment to Render
-
-### Option 1: Using render.yaml (Recommended)
-
-1. **Connect your repository** to Render
-2. **Set environment variables** in Render dashboard:
-   - `NODE_ENV=production`
-   - `MONGODB_URI` - Your MongoDB connection string
-   - `JWT_SECRET` - A secure random string for JWT signing
-   - `EMAIL_USER` - Your email service username
-   - `EMAIL_PASS` - Your email service password/app key
-   - `SMTP_HOST` - Email SMTP host (default: smtp.gmail.com)
-   - `SMTP_PORT` - Email SMTP port (default: 587)
-   - `EMAIL_FROM` - From email address
-
-3. **Deploy** - Render will automatically detect the `render.yaml` file and configure the service
-
-### Option 2: Manual Configuration
-
-1. Create a new **Web Service** on Render
-2. Connect your repository
-3. Set the following:
-   - **Runtime**: Node.js
-   - **Build Command**: `npm run build` (optional)
-   - **Start Command**: `npm start`
-   - **Plan**: Free tier works for development
-
-4. Configure the environment variables as listed above
-
-## Environment Variables
-
-| Variable      | Description               | Required | Default          |
-| ------------- | ------------------------- | -------- | ---------------- |
-| `NODE_ENV`    | Environment mode          | No       | `development`    |
-| `PORT`        | Server port               | No       | `3000`           |
-| `MONGODB_URI` | MongoDB connection string | Yes      | -                |
-| `JWT_SECRET`  | JWT signing secret        | Yes      | -                |
-| `EMAIL_USER`  | Email service username    | Yes      | -                |
-| `EMAIL_PASS`  | Email service password    | Yes      | -                |
-| `SMTP_HOST`   | SMTP server host          | No       | `smtp.gmail.com` |
-| `SMTP_PORT`   | SMTP server port          | No       | `587`            |
-| `EMAIL_FROM`  | From email address        | No       | -                |
-
-## API Endpoints
-
-### Authentication
-
-- `POST /api/auth/send-otp` - Send OTP to email
-- `POST /api/auth/verify-otp` - Verify OTP and create user
-- `POST /api/auth/login` - Avatar login
-
-### Chat
-
-- `POST /api/chat/session` - Create chat session
-- `POST /api/chat/message` - Send encrypted message
-- `GET /api/chat/messages` - Get chat history
-
-## Security Features
-
-- **End-to-End Encryption**: All messages are encrypted client-side
-- **OTP Authentication**: One-time passwords for secure access
-- **Anonymous Communication**: Users identified by generated avatars
-- **Secure File Storage**: Files are encrypted before storage
-- **Session Management**: Secure session establishment
-
-## Development
-
-### Project Structure
-
-```
-gupt/
-├── backend/
-│   ├── src/
-│   │   ├── config/
-│   │   ├── controllers/
-│   │   ├── middleware/
-│   │   ├── models/
-│   │   ├── routes/
-│   │   └── utils/
-│   ├── server.js
-│   └── package.json
-├── frontend/
-│   ├── css/
-│   ├── js/
-│   └── index.html
-├── render.yaml
-└── README.md
-```
-
-### Available Scripts
-
-- `npm start` - Start production server
-- `npm run dev` - Start development server with nodemon
-- `npm run build` - Build for production (no-op for now)
-
-## Contributing
-
-1. Fork the repository
-2. Create a feature branch
-3. Make your changes
-4. Test thoroughly
-5. Submit a pull request
-
-## License
-
-This project is licensed under the MIT License - see the LICENSE file for details.
-
-## Support
-
-For support or questions, please open an issue on the GitHub repository.
+- **Account service unavailable** — Check the two required server settings, database name, access list, database permissions and connectivity. Doot refuses to invent temporary accounts during an outage.
+- **Connecting stays visible** — Check that MongoDB supports change streams and that the proxy preserves the request host, origin and WebSocket upgrade for `/api/live`.
+- **Peers cannot connect** — Confirm both users are signed in and the shared code matches. WebRTC direct connectivity can fail on restricted networks. Doot uses STUN for address discovery without a TURN relay. Try another network or a LAN that allows peer traffic.
+- **Forgotten password** — The WRK is shown only on creation and successful reset. A reset or logout revokes previous signed-in sessions on all devices.

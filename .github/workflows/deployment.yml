@@ -1,0 +1,16 @@
+name: Doot deployment checks
+on:
+  deployment_status:
+permissions: {}
+jobs:
+  smoke:
+    if: github.event.deployment_status.state == 'success' && vars.DOOT_PRODUCTION_URL != '' && github.event.deployment.environment == 'Production'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    env:
+      BASE_URL: ${{ vars.DOOT_PRODUCTION_URL }}
+    steps:
+      - name: Check public routes and unauthenticated session
+        run: |
+          curl --proto '=https' --fail --silent --show-error "$BASE_URL/chat" | grep -q '<title>Doot'
+          curl --proto '=https' --fail --silent --show-error "$BASE_URL/api/auth" | jq -e 'has("username") and .username == null'

@@ -1,0 +1,13 @@
+.env*
+.certs/
+.doot-data/
+.agents/
+.claude/
+.codex/
+.aws/
+backend/
+coverage/
+test-results/
+playwright-report/
+node_modules/
+client/dist/

@@ -61,73 +61,44 @@
       <a href="/" class="back-btn">← Back to App</a>
 
       <h1>Privacy Policy</h1>
-
-      <p><strong>Last Updated:</strong> January 2026</p>
-
-      <h2>1. Information We Collect</h2>
+      <p>Updated December 2026</p>
+      <h2>Account information</h2>
       <p>
-        DOOT is designed with privacy as a core principle. We collect minimal
-        data:
+        Doot keeps your chosen username, a salted password hash, a hash of your
+        recovery key and a session version in MongoDB. These records remain
+        until the database operator removes them. Recovery replaces both hashes.
+        Keep the recovery key secret. Doot cannot display the original key
+        again.
       </p>
-      <ul>
-        <li><strong>Generated Avatar:</strong> A random anonymous username</li>
-        <li>
-          <strong>Email (temporary):</strong> Used only for OTP verification,
-          stored encrypted
-        </li>
-        <li>
-          <strong>Public Keys:</strong> For establishing encrypted sessions
-        </li>
-      </ul>
-
-      <h2>2. Information We DON'T Collect</h2>
-      <ul>
-        <li>Message content (end-to-end encrypted)</li>
-        <li>Call recordings</li>
-        <li>File contents</li>
-        <li>Real names or personal information</li>
-        <li>Location data</li>
-      </ul>
-
-      <h2>3. End-to-End Encryption</h2>
+      <h2>Browser storage</h2>
       <p>
-        All communications are encrypted using industry-standard ECDH key
-        exchange and AES-256 encryption. Only you and your chat partner can read
-        messages.
+        The browser remembers acceptance of the terms. An HTTP-only cookie keeps
+        you signed in for up to eight hours. Password recovery uses a separate
+        five-minute cookie. Logout revokes sessions on all devices. Clearing
+        history clears your local chat view. It cannot remove copies saved by
+        another person.
       </p>
-
-      <h2>4. Data Retention</h2>
-      <p>We retain minimal data:</p>
-      <ul>
-        <li>User accounts: Until you delete them</li>
-        <li>Messages: Never stored on our servers</li>
-        <li>Temporary OTPs: Deleted after 5 minutes</li>
-      </ul>
-
-      <h2>5. Data Sharing</h2>
+      <h2>Messages and calls</h2>
       <p>
-        We do not sell, trade, or share your information with third parties.
+        WebRTC carries messages, files and media directly between participants.
+        Doot keeps recent messages in browser memory and provides no server chat
+        archive. Anyone you communicate with can save what they receive. A call
+        host can invite other participants.
       </p>
-
-      <h2>6. Security</h2>
-      <p>We implement security best practices including:</p>
-      <ul>
-        <li>HTTPS/WSS encryption in transit</li>
-        <li>End-to-end encryption for messages</li>
-        <li>Secure key generation</li>
-        <li>Rate limiting and DDoS protection</li>
-      </ul>
-
-      <h2>7. Your Rights</h2>
-      <p>You have the right to:</p>
-      <ul>
-        <li>Access your data</li>
-        <li>Delete your account</li>
-        <li>Export your public information</li>
-      </ul>
-
-      <h2>8. Contact Us</h2>
-      <p>For privacy concerns, contact us through the application.</p>
+      <p>
+        The server processes usernames, connection times and setup data.
+        Invitations and connection descriptions expire after one minute. Cleanup
+        runs asynchronously. A shared code protects chat descriptions. Call
+        descriptions can include network addresses. Peers may learn each other's
+        IP addresses.
+      </p>
+      <h2>Network services</h2>
+      <p>
+        The server uses short-lived counters derived from client addresses and
+        usernames to limit requests. Hosting and database providers may retain
+        operational logs. Browsers contact Google Fonts for type and Google STUN
+        for connectivity. These services may receive your network address.
+      </p>
     </div>
   </body>
 </html>

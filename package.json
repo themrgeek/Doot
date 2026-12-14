@@ -1,34 +1,53 @@
 {
-  "name": "chitchat-web",
-  "version": "2.0.0",
-  "description": "ChitChat - Secure P2P Encrypted Messaging Web Application",
+  "name": "doot",
+  "version": "3.0.0",
+  "description": "Doot private messaging and calls",
   "private": true,
+  "type": "module",
   "engines": {
-    "node": ">=18.0.0"
+    "node": ">=24.12"
   },
   "scripts": {
-    "start": "cd backend && npm start",
-    "dev": "concurrently \"cd backend && npm run dev\" \"cd client && npm run dev\"",
-    "dev:backend": "cd backend && npm run dev",
-    "dev:client": "cd client && npm run dev",
-    "install:all": "cd backend && npm install && cd ../client && npm install",
-    "build:client": "cd client && npm install && npm run build"
+    "dev": "node --env-file-if-exists=.env --watch --import tsx server/start.ts --dev",
+    "start": "node --env-file-if-exists=.env --import tsx server/start.ts",
+    "typecheck": "tsc --noEmit && tsc --noEmit -p client",
+    "build": "npm run typecheck && vite build client --config client/vite.config.ts",
+    "test": "vitest run",
+    "test:coverage": "vitest run --coverage",
+    "test:load": "tsx tests/load.ts",
+    "test:browser": "playwright test",
+    "check": "npm run build && npm run test:coverage && npm run test:load"
   },
-  "repository": {
-    "type": "git",
-    "url": "https://github.com/yourusername/chitchat-web.git"
+  "dependencies": {
+    "cookie": "^1.0.2",
+    "express": "^5.1.0",
+    "jose": "^6.1.0",
+    "lucide-react": "^0.545.0",
+    "mongodb": "^7.10.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-router-dom": "^7.18.7",
+    "ws": "^8.18.3",
+    "zod": "^4.1.11",
+    "zustand": "^5.0.1"
   },
-  "keywords": [
-    "chat",
-    "messaging",
-    "p2p",
-    "encrypted",
-    "secure",
-    "react",
-    "tailwind"
-  ],
-  "license": "MIT",
   "devDependencies": {
-    "concurrently": "^8.2.2"
+    "@playwright/test": "^1.56.0",
+    "@types/express": "^5.0.3",
+    "@types/node": "^24.10.0",
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "@types/ws": "^8.18.1",
+    "@vitejs/plugin-react": "^5.0.4",
+    "@vitest/coverage-v8": "^4.0.0",
+    "autoprefixer": "^10.4.20",
+    "mongodb-memory-server-core": "^12.0.0",
+    "postcss": "^8.4.47",
+    "prettier": "^3.6.2",
+    "tailwindcss": "^3.4.17",
+    "tsx": "^4.20.6",
+    "typescript": "5.9.3",
+    "vite": "^7.2.0",
+    "vitest": "^4.0.0"
   }
 }

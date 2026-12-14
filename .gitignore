@@ -29,3 +29,10 @@ build/
 
 # Misc
 *.backup
+
+coverage/
+playwright-report/
+test-results/
+.vercel/
+.certs/
+.doot-data/

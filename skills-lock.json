@@ -1,0 +1,201 @@
+{
+  "skills": {
+    "ci-cd-and-automation": {
+      "commit": "57d90c8b288b6d87787e6451f24af6e095ef4488",
+      "computedHash": "307f1eeee27c29693dd6b229b1706f6a867eef5a7f381d4d6f06736a4c230576",
+      "skillPath": "skills/ci-cd-and-automation/SKILL.md",
+      "source": "addyosmani/agent-skills",
+      "sourceType": "github"
+    },
+    "code-quality": {
+      "commit": "893b7fa3af44bba77d7645fbe9595cafee1c3120",
+      "computedHash": "dfb6c48f745bfd40bd62832886a163bc16d4ae1acfeecd2f1d1b1dcb68ca9ad7",
+      "skillPath": ".agents/skills/code-quality/SKILL.md",
+      "source": "superdesigndev/treg",
+      "sourceType": "github"
+    },
+    "codebase-design": {
+      "commit": "dc4eb4d7e5e8c7a6720fb10d7823984ad11b49bf",
+      "computedHash": "d40f025dc1b0f2020663260f38f2bcb8d6ed3523afb11e5fda624b01238677e8",
+      "skillPath": "skills/engineering/codebase-design/SKILL.md",
+      "source": "mattpocock/skills",
+      "sourceType": "github"
+    },
+    "domain-modeling": {
+      "commit": "dc4eb4d7e5e8c7a6720fb10d7823984ad11b49bf",
+      "computedHash": "0309daaa3e5520b6a1d9c8496bb20284c478748148910730294311ee5690e364",
+      "skillPath": "skills/engineering/domain-modeling/SKILL.md",
+      "source": "mattpocock/skills",
+      "sourceType": "github"
+    },
+    "frontend-design": {
+      "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+      "computedHash": "83485963700bcf11d5bf78118facb301676b69d918fee2e45a95e7f1a2840f6c",
+      "skillPath": "skills/frontend-design/SKILL.md",
+      "source": "anthropics/skills",
+      "sourceType": "github"
+    },
+    "improve-codebase-architecture": {
+      "commit": "dc4eb4d7e5e8c7a6720fb10d7823984ad11b49bf",
+      "computedHash": "5d69191136d3a0d622ff3a4a07dfa96ec286326380946b8a5e335d5cb6f6b8bc",
+      "skillPath": "skills/engineering/improve-codebase-architecture/SKILL.md",
+      "source": "mattpocock/skills",
+      "sourceType": "github"
+    },
+    "mongodb": {
+      "commit": "967cbea1a51e6b9387304e1e88ebf57151207c70",
+      "computedHash": "7b0ee3ad46a30588b207333ac9a57873c781b2102e91d8afe43aee7cc67bed7f",
+      "skillPath": "skills/mongodb/SKILL.md",
+      "source": "mongodb/agent-skills",
+      "sourceType": "github"
+    },
+    "mongodb-atlas-stream-processing": {
+      "commit": "967cbea1a51e6b9387304e1e88ebf57151207c70",
+      "computedHash": "c277767b741eb9f8a0012d61428e7a91cf43ba8d7847872ce9052564da174bc1",
+      "skillPath": "skills/mongodb-atlas-stream-processing/SKILL.md",
+      "source": "mongodb/agent-skills",
+      "sourceType": "github"
+    },
+    "mongodb-connection": {
+      "commit": "967cbea1a51e6b9387304e1e88ebf57151207c70",
+      "computedHash": "448e267d2b0802eef24b2fdda250d5e2f4ab181033d2861c043cc347be41d448",
+      "skillPath": "skills/mongodb-connection/SKILL.md",
+      "source": "mongodb/agent-skills",
+      "sourceType": "github"
+    },
+    "mongodb-mcp-setup": {
+      "commit": "967cbea1a51e6b9387304e1e88ebf57151207c70",
+      "computedHash": "7790d029c6daefa0da1cb897327445ad692541579be08e37f67bf4a462665198",
+      "skillPath": "skills/mongodb-mcp-setup/SKILL.md",
+      "source": "mongodb/agent-skills",
+      "sourceType": "github"
+    },
+    "mongodb-natural-language-querying": {
+      "commit": "967cbea1a51e6b9387304e1e88ebf57151207c70",
+      "computedHash": "a48cb9f75e5d9e778c0c2f03eb93e13d56e9bf874adbe1088f881b5255251f6d",
+      "skillPath": "skills/mongodb-natural-language-querying/SKILL.md",
+      "source": "mongodb/agent-skills",
+      "sourceType": "github"
+    },
+    "mongodb-qe-size-estimation": {
+      "commit": "967cbea1a51e6b9387304e1e88ebf57151207c70",
+      "computedHash": "4787f40b22c9a8839ca74ebe64c14b448bfa5be7f9b508508d4859342024905d",
+      "skillPath": "skills/mongodb-qe-size-estimation/SKILL.md",
+      "source": "mongodb/agent-skills",
+      "sourceType": "github"
+    },
+    "mongodb-query-optimizer": {
+      "commit": "967cbea1a51e6b9387304e1e88ebf57151207c70",
+      "computedHash": "d5dc8d678a0721169463da65987eb76e117dcbaba4718e607d45822838c9b58b",
+      "skillPath": "skills/mongodb-query-optimizer/SKILL.md",
+      "source": "mongodb/agent-skills",
+      "sourceType": "github"
+    },
+    "mongodb-schema-design": {
+      "commit": "967cbea1a51e6b9387304e1e88ebf57151207c70",
+      "computedHash": "da7d7c64696a992fcbb34146daf319a9cc9dffa4fa9ad21457a937c68c32f55e",
+      "skillPath": "skills/mongodb-schema-design/SKILL.md",
+      "source": "mongodb/agent-skills",
+      "sourceType": "github"
+    },
+    "mongodb-search-and-ai": {
+      "commit": "967cbea1a51e6b9387304e1e88ebf57151207c70",
+      "computedHash": "14301fd4cded9846f517bc08540768f81f91ce1e1d48f70731ccdb2a57bc98da",
+      "skillPath": "skills/mongodb-search-and-ai/SKILL.md",
+      "source": "mongodb/agent-skills",
+      "sourceType": "github"
+    },
+    "nextjs-quality": {
+      "commit": "6dca4a3cd4b3be4e6d6beea7b04c50a9420b5b13",
+      "computedHash": "7613be1f8c875c9e050c345a0540c42185aac3a55e8fb06fdf7534a15544f590",
+      "skillPath": "skills/nextjs-quality/SKILL.md",
+      "source": "Paldom/node-skills",
+      "sourceType": "github"
+    },
+    "node": {
+      "commit": "8d7987af40889c796541ac44b44864cb27de83a8",
+      "computedHash": "00efdd7392ec937a8db0a33f5562a74af20e67504002ad18c83996b1726596e6",
+      "skillPath": "skills/node/SKILL.md",
+      "source": "mcollina/skills",
+      "sourceType": "github"
+    },
+    "node-ci": {
+      "commit": "6dca4a3cd4b3be4e6d6beea7b04c50a9420b5b13",
+      "computedHash": "2f97fd43ca7d772e0455d1be9bb201439e4347d73bdbeb94e722751447ae5fdc",
+      "skillPath": "skills/node-ci/SKILL.md",
+      "source": "Paldom/node-skills",
+      "sourceType": "github"
+    },
+    "node-lint": {
+      "commit": "6dca4a3cd4b3be4e6d6beea7b04c50a9420b5b13",
+      "computedHash": "fcf10a20511fdce5ad498e93bb1bfb7a9293f6e404c7ae6e350d0b4fdb59cfb6",
+      "skillPath": "skills/node-lint/SKILL.md",
+      "source": "Paldom/node-skills",
+      "sourceType": "github"
+    },
+    "node-packaging": {
+      "commit": "6dca4a3cd4b3be4e6d6beea7b04c50a9420b5b13",
+      "computedHash": "4dc44b74dd91d12357adad6a7c91c1ca57f0eadbbbb035fcf621c5fe7c7a6e42",
+      "skillPath": "skills/node-packaging/SKILL.md",
+      "source": "Paldom/node-skills",
+      "sourceType": "github"
+    },
+    "node-release": {
+      "commit": "6dca4a3cd4b3be4e6d6beea7b04c50a9420b5b13",
+      "computedHash": "ffdfd6a3642a59fc977dd80ee129c40acf1be560a084ac9a878790a8cb4021a4",
+      "skillPath": "skills/node-release/SKILL.md",
+      "source": "Paldom/node-skills",
+      "sourceType": "github"
+    },
+    "node-supply-chain": {
+      "commit": "6dca4a3cd4b3be4e6d6beea7b04c50a9420b5b13",
+      "computedHash": "6b9d2ebc50479fdc80e3e875a514c9722f53480a8eac74c557bf34816db2c4e0",
+      "skillPath": "skills/node-supply-chain/SKILL.md",
+      "source": "Paldom/node-skills",
+      "sourceType": "github"
+    },
+    "node-testing": {
+      "commit": "6dca4a3cd4b3be4e6d6beea7b04c50a9420b5b13",
+      "computedHash": "a8d4e9b22335e5ce46645b9b1c7861b2ec5418e4c6bcc7cdc43ea728839e99a1",
+      "skillPath": "skills/node-testing/SKILL.md",
+      "source": "Paldom/node-skills",
+      "sourceType": "github"
+    },
+    "node-typescript": {
+      "commit": "6dca4a3cd4b3be4e6d6beea7b04c50a9420b5b13",
+      "computedHash": "fef89f26380d44820ff17069409e88567aa368c58ed5e8128ed5d49984c27153",
+      "skillPath": "skills/node-typescript/SKILL.md",
+      "source": "Paldom/node-skills",
+      "sourceType": "github"
+    },
+    "oil-ui": {
+      "commit": "a772af1462db73c28fec763797fa893eccb6936c",
+      "computedHash": "020f63d72f6311b1a1d63bdc93f1409526ea123c9a10c1b76971e2d9a80f2a7f",
+      "skillPath": "SKILL.md",
+      "source": "oil-oil/oil-ui",
+      "sourceType": "github"
+    },
+    "typescript-best-practices": {
+      "commit": "77189eb104867ee27ede7b5807384af710315e1c",
+      "computedHash": "e4a016e9f018a21611f0268d5acb5815a868205232aba669dd0c5a5f280fbb2c",
+      "skillPath": "plugins/typescript-skills/skills/typescript-best-practices/SKILL.md",
+      "source": "fcakyon/claude-codex-settings",
+      "sourceType": "github"
+    },
+    "vercel-react-best-practices": {
+      "commit": "18e8440f8e9eebe072fe1617bf19af957e942a97",
+      "computedHash": "5b2570ca07db182833ba721f0f2c4482370a91a2d4b494050c3388fb8efe6a05",
+      "skillPath": "skills/react-best-practices/SKILL.md",
+      "source": "vercel-labs/agent-skills",
+      "sourceType": "github"
+    },
+    "web-design-guidelines": {
+      "commit": "18e8440f8e9eebe072fe1617bf19af957e942a97",
+      "computedHash": "5994e4cfd86144903d2ba750f862b9e36af15e3297aac983679e347b99f6cb71",
+      "skillPath": "skills/web-design-guidelines/SKILL.md",
+      "source": "vercel-labs/agent-skills",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}
